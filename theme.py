@@ -52,8 +52,8 @@ h1, h2, h3, h4 {
 	letter-spacing: -0.02em;
 	line-height: 1.1;
 }
-h1 { font-size: clamp(36px, 5vw, 52px) !important; letter-spacing: -0.03em; }
-h3 { font-size: 26px !important; }
+h1 { font-size: clamp(30px, 3.4vw, 40px) !important; letter-spacing: -0.03em; padding-bottom: 0.25rem !important; }
+h3 { font-size: 22px !important; }
 .stApp p, .stApp li { line-height: 1.6; }
 hr { border-color: var(--line) !important; }
 
@@ -71,6 +71,8 @@ iframe[data-testid="stIFrame"] {
 	height: max(560px, calc(100vh - 108px)) !important;
 	border: 0;
 }
+/* The Copy schedule button's iframe (airFormatter.COPY_BUTTON_HEIGHT) lives in a column, unlike the full-height email tab */
+[data-testid="stColumn"] iframe[data-testid="stIFrame"] { height: 48px !important; }
 
 /* Buttons */
 .stButton > button {
@@ -119,6 +121,159 @@ div[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"]) { backgrou
 div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { background: var(--blue-bg); }
 div[data-testid="stAlert"]:has([data-testid="stAlertContentError"]) { background: var(--red-bg); }
 div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { background: var(--green-bg); }
+
+/* Right Rez pricing: label + read-only air price row in the input column */
+.pricing-label {
+	font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+	color: var(--muted); margin: 16px 0 6px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.pricing-row {
+	display: flex; justify-content: space-between; align-items: baseline;
+	padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--text);
+}
+.pricing-num { font-family: var(--mono); color: var(--ink); }
+.pricing-pending { font-size: 13px; color: var(--muted); }
+.pricing-slot { min-height: 84px; display: flex; align-items: center; }
+.pricing-slot .pricing-row { width: 100%; }
+
+/* Bundled price summary under the schedule table: calculation left, land-price check note right */
+.price-summary {
+	display: flex; align-items: stretch; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+	margin: 24px 0 8px; padding: 20px 20px;
+	background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+}
+.price-calc { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.price-cell { display: flex; flex-direction: column; gap: 4px; min-width: 88px; }
+.price-cap { font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.price-val { font-family: var(--mono); font-size: 17px; color: var(--ink); }
+.price-op { align-self: center; color: var(--muted); font-size: 18px; }
+.price-total { padding: 8px 14px; background: var(--green-bg); border-radius: 6px; }
+.price-total .price-cap { color: var(--green-fg); }
+.price-total .price-val { font-family: var(--serif); font-size: 30px; letter-spacing: -0.02em; line-height: 1.1; color: var(--green-fg); }
+.price-note {
+	flex: 1 1 220px; max-width: 360px; align-self: center;
+	display: flex; align-items: flex-start; gap: 10px;
+	padding: 12px 16px; background: var(--yellow-bg); color: var(--yellow-fg);
+	border-radius: 6px; font-size: 13px; line-height: 1.5;
+}
+/* Compact card for Previous Requests: hugs its content instead of stretching full width */
+.price-summary.compact { display: flex; width: fit-content; max-width: 100%; margin: 12px 0; padding: 10px 12px; gap: 12px; }
+.price-summary.compact .price-calc { gap: 8px; }
+.price-summary.compact .price-cell { min-width: 0; gap: 2px; }
+.price-summary.compact .price-val { font-size: 15px; }
+.price-summary.compact .price-total { padding: 6px 12px; }
+.price-summary.compact .price-total .price-val { font-size: 24px; }
+.price-summary.compact .price-note { flex: 1 1 200px; max-width: 300px; padding: 8px 12px; font-size: 12px; }
+.price-note strong { font-weight: 600; }
+.price-note-icon { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px; }
+
+/* Schedule source picker: 2 x 2 grid of flat buttons that fills the column */
+.source-label { font-size: 14px; color: var(--text); margin-bottom: 6px; }
+.source-help {
+	display: flex; align-items: flex-start; gap: 10px;
+	margin: -6px 0 8px; padding: 8px 12px;
+	background: var(--bone); border: 1px solid var(--line); border-radius: 6px;
+	font-size: 13px; line-height: 1.5; color: var(--text);
+}
+.source-help-icon { flex: 0 0 16px; width: 16px; height: 16px; margin-top: 2px; color: var(--muted); }
+.st-key-source_group { width: 100% !important; }
+.st-key-source_group [role="radiogroup"] {
+	display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+	width: 100% !important; max-width: none !important; flex: 1 1 100%;
+}
+.st-key-source_group button[data-variant="segmented_control"] {
+	width: 100%; justify-content: center; min-height: 34px; padding: 0 12px;
+	margin: 0 !important; z-index: auto !important; box-sizing: border-box;
+	background: var(--surface); color: var(--text); border: 1px solid var(--line) !important; border-radius: 6px;
+	box-shadow: none !important; font-size: 13px; font-weight: 500;
+	transition: background 150ms ease, border-color 150ms ease;
+}
+.st-key-source_group button[data-variant="segmented_control"]:not([aria-checked="true"]):hover { border-color: var(--ink); background: var(--surface); }
+.st-key-source_group button[data-variant="segmented_control"][aria-checked="true"],
+.st-key-source_group button[data-variant="segmented_control"][aria-checked="true"]:hover,
+.st-key-source_group button[data-variant="segmented_control"][aria-checked="true"]:focus {
+	background: var(--ink) !important; border-color: var(--ink) !important; color: #FFFFFF !important; font-weight: 600;
+}
+.st-key-source_group button[data-variant="segmented_control"][aria-checked="true"] p { color: #FFFFFF; }
+
+/* ---- Redesign additions ---- */
+.page-sub { color: var(--muted); font-size: 14px; margin: -2px 0 20px; }
+
+/* Numbered step labels in the input column */
+.step-label {
+	display: flex; align-items: center; gap: 8px;
+	font-size: 14px; font-weight: 500; color: var(--ink); margin: 18px 0 8px;
+}
+.step-label:first-child { margin-top: 4px; }
+.step-no {
+	display: inline-flex; align-items: center; justify-content: center;
+	width: 20px; height: 20px; border-radius: 50%;
+	border: 1px solid var(--ink); font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--ink);
+}
+.step-note { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+.step-note::before { content: "·"; margin-right: 6px; }
+
+/* Buttons: Format is the one primary action; Clear is a quiet text button */
+.st-key-format_btn, .st-key-format_btn [data-testid="stButton"] { width: 100%; }
+.st-key-format_btn button { width: 100%; min-height: 42px; }
+.st-key-clear_button, .st-key-clear_button [data-testid="stButton"] { width: 100%; }
+.st-key-clear_button button { width: 100%; min-height: 42px; background: var(--red-bg); border: 1px solid var(--red-fg); color: var(--red-fg); }
+.st-key-clear_button button p { color: var(--red-fg); }
+.st-key-clear_button button:hover, .st-key-clear_button button:focus:not(:active) { background: #F9D9DB; border-color: var(--red-fg); color: var(--red-fg); }
+.st-key-clear_button button:hover p { color: var(--red-fg); }
+.st-key-clear_button button:focus-visible { outline: 2px solid var(--red-fg); outline-offset: 2px; }
+.st-key-clear_button button:active { background: #F4C7CA; }
+
+/* Schedule table: real 1px borders on every cell, white cells, safe fonts so it pastes cleanly into email/Word */
+.sched-table {
+	border-collapse: collapse !important; border: 1px solid #333 !important;
+	margin: 12px 0 8px; width: auto; max-width: 100%;
+	font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #111;
+	font-variant-numeric: tabular-nums;
+}
+.sched-table thead tr { text-align: left !important; }
+.sched-table th, .sched-table td {
+	border: 1px solid #333 !important; background: #FFFFFF !important; color: #111 !important;
+	padding: 6px 7px !important; text-align: left !important; vertical-align: top; line-height: 1.4;
+}
+.sched-wrap { max-width: 100%; overflow-x: auto; }
+.sched-table th { font-weight: 700; white-space: nowrap; }
+.sched-table td:nth-child(4), .sched-table td:nth-child(6) { white-space: nowrap; }  /* Dep / Arr date columns */
+
+@media (max-width: 1350px) {
+	.sched-table th, .sched-table td:nth-child(4), .sched-table td:nth-child(6) { white-space: normal; }
+}
+
+/* Result header strip, run headers, chips */
+.run-head { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; flex-wrap: wrap; }
+.run-no { font-family: var(--serif); font-size: 20px; letter-spacing: -0.02em; color: var(--ink); }
+.chip {
+	font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500;
+	padding: 3px 8px; border-radius: 4px; background: var(--bone); border: 1px solid var(--line); color: var(--text);
+}
+.run-time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.mini-label { font-size: 13px; font-weight: 500; color: var(--muted); margin: 10px 0 2px; }
+
+/* Disclaimer: same red sentence, normal size */
+.disclaimer { color: #C62828; font-size: 15px; font-weight: 600; line-height: 1.5; margin: 14px 0 16px; }
+
+/* Empty state before the first run */
+.empty-state {
+	margin-top: 8px; padding: 28px 28px 24px;
+	background: var(--surface); border: 1px dashed var(--line); border-radius: 8px;
+}
+.empty-title { font-family: var(--serif); font-size: 22px; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 10px; }
+.empty-state ol { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+.empty-state strong { color: var(--ink); font-weight: 500; }
+.empty-state ol > li { margin-bottom: 6px; }
+.source-guide { margin: 6px 0 8px; padding-left: 18px; font-size: 13px; line-height: 1.6; }
+.source-guide ul { margin: 2px 0 4px; padding-left: 18px; }
+.source-warning { display: block; font-size: 13px; font-weight: 600; color: var(--yellow-fg); }
+.empty-section { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.empty-section-title { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.empty-section p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.empty-section strong { color: var(--ink); font-weight: 500; }
 
 /* Expanders */
 [data-testid="stExpander"] { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
