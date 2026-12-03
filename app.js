@@ -562,16 +562,10 @@
     return '<div style="' + BASE_STYLE + '">' + head + body + '</div>';
   }
 
-  function pretty(html) {
-    return html.replace(/(<\/p>|<\/ul>|<\/ol>|<\/li>)(?=<)/g, '$1\n').replace(/(<ul[^>]*>|<ol[^>]*>)(?=<li)/g, '$1\n');
-  }
-
   function render() {
     generatedHtml = build();
+    // Only the rendered preview is shown; "Copy for pasting" copies generatedHtml (the HTML source).
     $('preview').innerHTML = generatedHtml;
-    // Long base64 image data is shortened in this view only; Copy uses the full HTML.
-    $('source').textContent = pretty(generatedHtml).replace(/(data:image\/[a-z+]+;base64,)[A-Za-z0-9+\/=]{60,}/gi,
-      function (m, head) { return head + m.slice(head.length, head.length + 40) + '...[full image data is included when copied]'; });
   }
 
   function setTag(el, text, cls) {
@@ -602,19 +596,6 @@
   }
 
   $('inc-subject').addEventListener('change', update);
-
-  document.querySelectorAll('.seg').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var src = b.dataset.view === 'source';
-      document.querySelectorAll('.seg').forEach(function (s) {
-        var on = s === b;
-        s.classList.toggle('is-active', on);
-        s.setAttribute('aria-selected', on);
-      });
-      $('preview').hidden = src;
-      $('source').hidden = !src;
-    });
-  });
 
   /* ---------- Copy ---------- */
 

@@ -12,9 +12,9 @@
     "First": ""
   },
   "AA": {
-    "Economy": "Y, B, H, K, M, L, V, G, S, N, Q, O",
-    "Premium Economy": "W, E, T, P",
-    "Business": "J, C, D, R, I",
+    "Economy": "E, O, Q, N, S, V, G, L, M, K, H, B, Y",
+    "Premium Economy": "P, W",
+    "Business": "I, D, R, J, C",
     "First": "F, A"
   },
   "AC": {
@@ -36,10 +36,10 @@
     "First": ""
   },
   "AS": {
-    "Economy": "Y, Z, S, B, M, H, Q, L, V, K, G, T, R, X, N, W ",
+    "Economy": "T, X, G, O, Q, N, S, V, L, M, K, H, B, Y",
     "Premium Economy": "",
-    "Business": "",
-    "First": "F, D, P, I, U, A"
+    "Business": "E, U, I, D, C, J",
+    "First": "A, F"
   },
   "AT": {
     "Economy": "Y, B, H, K, M, L, V, S, N, Q, O ",
@@ -96,10 +96,10 @@
     "First": ""
   },
   "CX": {
-    "Economy": "Y, B, H, K, M, L, V, S, N, Q, O",
-    "Premium Economy": "W, R, E",
-    "Business": "C, D, P, I",
-    "First": "F, A, J"
+    "Economy": "O, Q, N, S, V, L, M, K, H, B, Y",
+    "Premium Economy": "E, R, W",
+    "Business": "I, P, D, C, J",
+    "First": "F, A"
   },
   "D8": {
     "Economy": "Y, R, B, U, Z, L, M, V, T, H, G ,E, S, A, K",
@@ -187,15 +187,15 @@
     "First": "F, A"
   },
   "KE": {
-    "Economy": "Y, B, M, S, H, E, K, L, U",
+    "Economy": "Q, U, K, E, H, S, M, B, Y",
     "Premium Economy": "W",
-    "Business": "C, D, I, R, Z",
-    "First": "F, P, A, J"
+    "Business": "Z, R, I, D, C, J",
+    "First": "F, P, A"
   },
   "KL": {
-    "Economy": "Y, B, M, U, K, H, L, Q, T, E, N, R, V, X",
-    "Premium Economy": "W, S, A",
-    "Business": "J, C, D, I, Z",
+    "Economy": "G, X, V, R, N, E, T, Q, L, H, K, F, U, P, M, B, Y",
+    "Premium Economy": "A, S, W",
+    "Business": "O, Z, I, D, C, J",
     "First": ""
   },
   "KQ": {
@@ -229,9 +229,9 @@
     "First": ""
   },
   "LX": {
-    "Economy": "Y, B, M, U, H, Q, V, W, S, T, L, K",
-    "Premium Economy": "G, E, N",
-    "Business": "J, C, D, Z, P",
+    "Economy": "L, T, S, W, V, Q, H, U, M, B, Y",
+    "Premium Economy": "E, G, N, R",
+    "Business": "P, Z, D, C, J",
     "First": "F, A"
   },
   "MH": {
@@ -247,10 +247,10 @@
     "First": ""
   },
   "NH": {
-    "Economy": "Y, B, M, U, H, Q, V, W, S, L, K",
-    "Premium Economy": "G, E, N",
-    "Business": "C, D, Z, P",
-    "First": "F, A, J"
+    "Economy": "V, Q, H, U, M, B, Y",
+    "Premium Economy": "E, G",
+    "Business": "P, Z, D, C, J",
+    "First": "F, A"
   },
   "NZ": {
     "Economy": "Y, B, M, H, Q, V, W, T, L, S, G, X, K, P",
@@ -325,9 +325,9 @@
     "First": ""
   },
   "VA": {
-    "Economy": "Y, B, K, E, N, H, V, L, Q, T, M, S",
+    "Economy": "U, F, S, I, T, Q, P, V, N, O, E, R, L, K, H, W, B, Y",
     "Premium Economy": "",
-    "Business": "I, D, C, J",
+    "Business": "D, C, J",
     "First": ""
   },
   "VS": {
