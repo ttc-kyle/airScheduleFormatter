@@ -94,7 +94,7 @@ SOURCE_GROUPS = {
 		'AMADEUS - UNCONFIRMED',
 		'AMADEUS - HELD FLIGHTS (RTIM)',
 		'AMADEUS - FXD FARE DISPLAY'],
-	'AUS/NZ': [
+	'EMEA': [
 		'GOLD MEDAL - ITINERARY PAGE',
 		'GOLD MEDAL - QUOTE SCREEN'],
 }
@@ -105,7 +105,7 @@ SOURCE_GROUP_HELP = {
 	LONGITUDE_GROUP: 'Air Schedules related to Uniworld and their Reservation Systems',
 	'Air Department': 'Schedules emailed to you from an Air Department Agent',
 	'Amadeus': 'Meant for schedules taken directly from Amadeus GDS.<br>Use AIR DEPARTMENT if the schedule was emailed to you by an Air Dept Agent',
-	'AUS/NZ': 'Gold Medal schedules, used for Australia and New Zealand',
+	'EMEA': 'Gold Medal schedules, used for EMEA',
 }
 
 # Neutral info icon (inline SVG) for the helper callout
@@ -1149,7 +1149,7 @@ def run_head_html(label, timestamp, run_no=None):
 	return (f'<div class="run-head">{run}<span class="chip">{label}</span>'
 		f'<span class="run-time">{timestamp.strftime("%b %d, %I:%M %p")}</span></div>')
 
-# Why an agent would pick each source; mirrors SOURCE_GROUPS and the second picker for Amadeus and AUS/NZ.
+# Why an agent would pick each source; mirrors SOURCE_GROUPS and the second picker for Amadeus and EMEA.
 SOURCE_CHOICE_GUIDE = (
     ("Tropics", "The schedule was copied from the Tropics UI.", ()),
     (
@@ -1184,8 +1184,8 @@ SOURCE_CHOICE_GUIDE = (
         ),
     ),
     (
-        "AUS/NZ",
-        "The schedule comes from Gold Medal (Australia and New Zealand). Then pick the page you copied from:",
+        "EMEA",
+        "The schedule comes from Gold Medal (EMEA). Then pick the page you copied from:",
         (
             (
                 "Gold Medal - Itinerary page",
